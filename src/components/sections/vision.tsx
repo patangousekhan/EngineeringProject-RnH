@@ -48,7 +48,7 @@ export function Vision({ index = "02" }: { index?: string } = {}) {
               <Reveal
                 key={item.label}
                 delay={i * 0.12}
-                className="group relative bg-navy-900 p-8 transition-colors duration-500 hover:bg-navy-800 sm:p-12"
+                className="group relative bg-graphite-900 p-8 transition-colors duration-500 hover:bg-navy-800 sm:p-12"
               >
                 <span aria-hidden className="absolute top-0 left-0 h-full w-0.5 origin-top scale-y-0 bg-amber transition-transform duration-500 group-hover:scale-y-100" />
                 <div className="flex items-center gap-4">

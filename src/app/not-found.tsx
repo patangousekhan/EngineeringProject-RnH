@@ -66,7 +66,7 @@ export default function NotFound() {
         <div className="lg:col-span-5">
           <p
             aria-hidden
-            className="font-display text-[7rem] leading-[0.8] font-semibold text-transparent [-webkit-text-stroke:1.5px_rgb(242_189_92/0.6)] sm:text-[9rem] lg:text-right"
+            className="font-display text-[7rem] leading-[0.8] font-semibold text-transparent [-webkit-text-stroke:1.5px_rgb(242_201_138/0.6)] sm:text-[9rem] lg:text-right"
           >
             404
           </p>

@@ -80,7 +80,7 @@ export function Industries({ index = "07" }: { index?: string } = {}) {
         </Stagger>
 
         {/* Equipment care across sectors */}
-        <Reveal className="mt-14 border border-white/12 bg-navy-900/60 backdrop-blur-sm">
+        <Reveal className="mt-14 border border-white/12 bg-graphite-900/60 backdrop-blur-sm">
           <div className="border-b border-white/12 px-7 py-6 sm:px-10">
             <p className="font-mono text-[11px] tracking-[0.22em] text-amber-300 uppercase">
               Across all sectors

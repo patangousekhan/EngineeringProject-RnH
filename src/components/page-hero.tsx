@@ -28,7 +28,7 @@ export function PageHero({
       </div>
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(6_17_31/0.95)_0%,rgb(6_17_31/0.86)_45%,rgb(6_17_31/0.55)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(15_76_92/0.95)_0%,rgb(15_76_92/0.86)_45%,rgb(15_76_92/0.55)_100%)]"
       />
       <div aria-hidden className="blueprint-grid absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(90deg,black,transparent_75%)]" />
 
@@ -67,7 +67,7 @@ export function PageHero({
           <div className="ml-auto max-w-xs border-l border-white/15 pl-6">
             <p
               aria-hidden
-              className="font-display text-[5.5rem] leading-[0.8] font-semibold text-transparent [-webkit-text-stroke:1px_rgb(242_189_92/0.55)]"
+              className="font-display text-[5.5rem] leading-[0.8] font-semibold text-transparent [-webkit-text-stroke:1px_rgb(242_201_138/0.55)]"
             >
               {index}
             </p>

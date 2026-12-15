@@ -140,7 +140,7 @@ export function Services({ index = "01" }: { index?: string }) {
               id="service-panel"
               role="tabpanel"
               aria-labelledby={`service-tab-${active}`}
-              className="sticky top-28 bg-white shadow-[0_30px_80px_-40px_rgb(6_17_31/0.35)]"
+              className="sticky top-28 bg-white shadow-[0_30px_80px_-40px_rgb(9_52_64/0.35)]"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-navy-900">
                 <AnimatePresence initial={false} mode="popLayout">

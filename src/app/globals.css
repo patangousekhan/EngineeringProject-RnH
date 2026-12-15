@@ -78,63 +78,65 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Palette taken from the RnH company profile PDF (Rv4).
+   Token names are kept so every component follows the new theme. */
 :root {
-  --navy-950: #06111f;
-  --navy-900: #0a1a30;
-  --navy-800: #0f2542;
-  --navy-700: #173459;
-  --brand-blue: #1c4f9c;
+  --navy-950: #0f4c5c; /* profile background teal */
+  --navy-900: #0f4c5c; /* profile heading / panel teal */
+  --navy-800: #156376;
+  --navy-700: #17687a;
+  --brand-blue: #3a7886;
 
-  --graphite-950: #101317;
-  --graphite-900: #161a1f;
-  --graphite-800: #1f242b;
-  --graphite-700: #2c333c;
+  --graphite-950: #093440;
+  --graphite-900: #0b3c49;
+  --graphite-800: #124654;
+  --graphite-700: #1d5463;
 
-  --steel-600: #4f5a67;
-  --steel-500: #677382;
-  --steel-400: #8a95a3;
-  --steel-300: #b3bcc6;
-  --steel-200: #d9dee4;
-  --steel-100: #eceff2;
-  --paper: #f5f4f0;
+  --steel-600: #4f5f66;
+  --steel-500: #66777d;
+  --steel-400: #7d8f93;
+  --steel-300: #bec4c0;
+  --steel-200: #dde3e0;
+  --steel-100: #ecefed;
+  --paper: #f5f1e8; /* profile cream cards */
 
-  --amber: #e29a24;
-  --amber-300: #f2bd5c;
-  --amber-600: #c8811a;
-  --amber-700: #a86a12;
+  --amber: #e09f3e; /* profile orange */
+  --amber-300: #f2c98a;
+  --amber-600: #c98a2e;
+  --amber-700: #a36a18;
 
   --background: #ffffff;
-  --foreground: #0a1a30;
+  --foreground: #0f4c5c;
   --card: #ffffff;
-  --card-foreground: #0a1a30;
+  --card-foreground: #0f4c5c;
   --popover: #ffffff;
-  --popover-foreground: #0a1a30;
-  --primary: #0a1a30;
+  --popover-foreground: #0f4c5c;
+  --primary: #0f4c5c;
   --primary-foreground: #ffffff;
-  --secondary: #eceff2;
-  --secondary-foreground: #0a1a30;
-  --muted: #eceff2;
-  --muted-foreground: #4f5a67;
-  --accent: #e29a24;
-  --accent-foreground: #06111f;
+  --secondary: #f5f1e8;
+  --secondary-foreground: #0f4c5c;
+  --muted: #f5f1e8;
+  --muted-foreground: #4f5f66;
+  --accent: #e09f3e;
+  --accent-foreground: #0f4c5c;
   --destructive: #c2410c;
-  --border: #d9dee4;
-  --input: #c9d0d8;
-  --ring: #e29a24;
-  --chart-1: #0a1a30;
-  --chart-2: #e29a24;
-  --chart-3: #1c4f9c;
-  --chart-4: #677382;
-  --chart-5: #c8811a;
+  --border: #dde3e0;
+  --input: #bec4c0;
+  --ring: #e09f3e;
+  --chart-1: #0f4c5c;
+  --chart-2: #e09f3e;
+  --chart-3: #3a7886;
+  --chart-4: #7d8f93;
+  --chart-5: #c98a2e;
   --radius: 0.25rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0a1a30;
-  --sidebar-primary: #0a1a30;
+  --sidebar-foreground: #0f4c5c;
+  --sidebar-primary: #0f4c5c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eceff2;
-  --sidebar-accent-foreground: #0a1a30;
-  --sidebar-border: #d9dee4;
-  --sidebar-ring: #e29a24;
+  --sidebar-accent: #f5f1e8;
+  --sidebar-accent-foreground: #0f4c5c;
+  --sidebar-border: #dde3e0;
+  --sidebar-ring: #e09f3e;
 
   --header-h: 64px;
 }
@@ -199,8 +201,8 @@
 
 @utility blueprint-grid-light {
   background-image:
-    linear-gradient(to right, rgb(10 26 48 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(10 26 48 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(15 76 92 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 76 92 / 0.06) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

@@ -82,7 +82,7 @@ export function Header() {
         className={cn(
           "relative transition-[background-color,box-shadow,border-color] duration-500",
           scrolled
-            ? "border-b border-steel-200 bg-white/95 shadow-[0_6px_24px_-12px_rgb(6_17_31/0.2)] backdrop-blur-md"
+            ? "border-b border-steel-200 bg-white/95 shadow-[0_6px_24px_-12px_rgb(9_52_64/0.2)] backdrop-blur-md"
             : "border-b border-white/10 bg-gradient-to-b from-navy-950/70 to-navy-950/0"
         )}
       >
@@ -197,7 +197,7 @@ export function Header() {
               animate={reduce ? { opacity: 1 } : { x: 0 }}
               exit={reduce ? { opacity: 0 } : { x: "-100%" }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="fixed inset-y-0 left-0 z-[61] flex w-[min(86vw,320px)] flex-col bg-white shadow-[12px_0_40px_-12px_rgb(6_17_31/0.35)] xl:hidden"
+              className="fixed inset-y-0 left-0 z-[61] flex w-[min(86vw,320px)] flex-col bg-white shadow-[12px_0_40px_-12px_rgb(9_52_64/0.35)] xl:hidden"
             >
               <div className="relative flex h-[var(--header-h)] shrink-0 items-center justify-between overflow-hidden bg-gradient-to-r from-navy-900 to-brand-blue px-5">
                 <div aria-hidden className="blueprint-grid absolute inset-0 opacity-40" />

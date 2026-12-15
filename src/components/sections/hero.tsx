@@ -53,7 +53,7 @@ export function Hero() {
       {/* Refined overlay: strong on the text side, open on the image side */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(6_17_31/0.94)_0%,rgb(6_17_31/0.82)_32%,rgb(6_17_31/0.38)_62%,rgb(6_17_31/0.12)_100%)] max-md:bg-[linear-gradient(180deg,rgb(6_17_31/0.35)_0%,rgb(6_17_31/0.62)_40%,rgb(6_17_31/0.9)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(15_76_92/0.94)_0%,rgb(15_76_92/0.82)_32%,rgb(15_76_92/0.38)_62%,rgb(15_76_92/0.12)_100%)] max-md:bg-[linear-gradient(180deg,rgb(15_76_92/0.35)_0%,rgb(15_76_92/0.62)_40%,rgb(15_76_92/0.9)_100%)]"
       />
       <div
         aria-hidden
