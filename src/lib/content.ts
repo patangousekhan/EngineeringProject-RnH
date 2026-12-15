@@ -864,7 +864,7 @@ export const pages = {
     eyebrow: "Capabilities",
     title: "From the drawing board to the plant floor.",
     description:
-      "Technical scope across engineering, fabrication, electrical and site work, the equipment we handle, how we test it and how a project moves from enquiry to handover.",
+      "Technical scope across engineering, fabrication, electrical and site work, the equipment we handle and how we test it.",
     image: "/photos/service-fabrication.jpg",
   },
   industries: {
