@@ -1,6 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { WhyBento } from "@/components/home/why-bento";
-import { ServicesShowcase } from "@/components/home/services-showcase";
+import { AreasOfWork } from "@/components/home/areas-of-work";
 import { IndustriesTeaser } from "@/components/home/industries-teaser";
 import { CtaBand } from "@/components/sections/cta-band";
 
@@ -9,7 +9,7 @@ export default function HomePage() {
     <>
       <Hero />
       <WhyBento />
-      <ServicesShowcase />
+      <AreasOfWork />
       <IndustriesTeaser />
       <CtaBand />
     </>

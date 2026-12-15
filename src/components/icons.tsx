@@ -1,6 +1,7 @@
 import {
   Award,
   Blocks,
+  Building2,
   ClipboardCheck,
   Clock,
   Construction,
@@ -30,6 +31,7 @@ import {
 const icons = {
   award: Award,
   blocks: Blocks,
+  building: Building2,
   clipboard: ClipboardCheck,
   clock: Clock,
   compass: DraftingCompass,

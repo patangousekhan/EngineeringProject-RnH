@@ -69,7 +69,7 @@ export const company = {
     message: "Hello RnH, I would like to enquire about ",
   },
   legal: [
-    { label: "Terms of Service", href: "/terms" },
+    { label: "Terms & Conditions", href: "/terms" },
     { label: "Privacy Policy", href: "/privacy" },
   ],
 };
@@ -764,15 +764,196 @@ export const projects: Project[] = [];
 /** Client logos, shown only when added (path to an image in /public). */
 export const clients: { name: string; logo: string }[] = [];
 
+/** Header menu. Home is reached through the logo. */
 export const navLinks = [
-  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/services", label: "Services" },
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/contact", label: "Contact Us" },
+] as const;
+
+/** Footer and 404 page: every page of the site. */
+export const siteLinks = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/industries", label: "Industries" },
   { href: "/quality-safety", label: "Quality & Safety" },
+  { href: "/projects", label: "Project References" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
+
+export type AreaOfWork = {
+  id: string;
+  title: string;
+  icon: string;
+  summary: string;
+  scope: string[];
+  whatWeDo: string[];
+  image: string;
+  imageAlt: string;
+};
+
+/** The seven areas of work from the company profile (pages 09 to 11). */
+export const areasOfWork: AreaOfWork[] = [
+  {
+    id: "rotating",
+    title: "Rotating Equipment",
+    icon: "fan",
+    summary:
+      "Erection, alignment, overhauling, repair and maintenance of rotating machinery in process plants, mills and utilities, with spares supply to keep your plant running.",
+    scope: [
+      "Pumps and compressors",
+      "Fans, blowers and agitators",
+      "Turbines and gearboxes",
+      "Motors, couplings and bearings",
+      "Alignment, balancing and vibration checks",
+    ],
+    whatWeDo: [
+      "Erection and installation",
+      "Repair and overhauling",
+      "Maintenance and shutdown support",
+      "Supply of spares and materials",
+    ],
+    image: "/photos/area-rotating.jpg",
+    imageAlt: "Large industrial machine with a drive and gearbox (illustrative image)",
+  },
+  {
+    id: "static",
+    title: "Static Equipment",
+    icon: "cylinder",
+    summary:
+      "Fabrication, erection, repair and maintenance of static equipment, including modification, retrofitting and shutdown work on existing plant.",
+    scope: [
+      "Pressure vessels and columns",
+      "Storage tanks and silos",
+      "Heat exchangers and coolers",
+      "Hoppers, chutes and ducting",
+      "Repair, retrofit and modification",
+    ],
+    whatWeDo: [
+      "Erection and installation",
+      "Repair and modification",
+      "Maintenance and shutdown support",
+      "Supply of materials and fittings",
+    ],
+    image: "/photos/area-static.jpg",
+    imageAlt: "Stainless steel storage tanks with access platforms (illustrative image)",
+  },
+  {
+    id: "piping",
+    title: "Fabrication and Piping",
+    icon: "flame",
+    summary:
+      "Workshop and site fabrication of process and utility piping, spools and skids, with welding to approved procedures, testing and erection.",
+    scope: [
+      "Process and utility piping",
+      "Pipe spools, skids and supports",
+      "Welding to approved procedures",
+      "Machining and fitting",
+      "Hydro and pressure testing of piping",
+    ],
+    whatWeDo: [
+      "Erection and installation",
+      "Repair and overhauling",
+      "Maintenance and shutdown support",
+      "Supply of spares and materials",
+    ],
+    image: "/photos/area-piping.jpg",
+    imageAlt: "Steel sections being cut with sparks in a fabrication shop (illustrative image)",
+  },
+  {
+    id: "structural",
+    title: "Structural and Material Building",
+    icon: "building",
+    summary:
+      "Fabrication and erection of structural steel and material handling structures for plants, sheds and industrial buildings.",
+    scope: [
+      "Structural steel, platforms and stairs",
+      "Pipe racks and equipment supports",
+      "Conveyor galleries, hoppers and chutes",
+      "Roofing, cladding and sheds",
+      "Crane-assisted erection and alignment",
+    ],
+    whatWeDo: [
+      "Fabrication and erection",
+      "Repair and strengthening",
+      "Maintenance and inspection",
+      "Supply of steel and materials",
+    ],
+    image: "/photos/area-structural.jpg",
+    imageAlt: "Structural steel roof framework against the sky (illustrative image)",
+  },
+  {
+    id: "electrical",
+    title: "Electrical and Instrumentation",
+    icon: "zap",
+    summary:
+      "Installation, repair and maintenance of electrical and instrumentation systems, with calibration and loop checking.",
+    scope: [
+      "Transformers, panels and switchgear",
+      "Cabling, trays and earthing",
+      "Motors and drives",
+      "Transmitters and gauges",
+      "Control valves and loops",
+      "Calibration and commissioning",
+    ],
+    whatWeDo: [
+      "Erection and installation",
+      "Repair and troubleshooting",
+      "Maintenance and shutdown support",
+      "Supply of components",
+    ],
+    image: "/photos/area-electrical.jpg",
+    imageAlt: "Open industrial control panel with wiring and modules (illustrative image)",
+  },
+  {
+    id: "testing",
+    title: "Mechanical and Electrical Testing",
+    icon: "gauge",
+    summary:
+      "Testing to verify safety and performance before handover, with clear records and reports.",
+    scope: [
+      "Hydro and pressure testing",
+      "Electrical testing",
+      "Insulation and continuity tests",
+      "Earth resistance testing",
+      "Performance and run tests",
+      "DT and NDT testing",
+    ],
+    whatWeDo: [
+      "Test planning and set-up",
+      "Testing as per procedure",
+      "Recording of readings and results",
+      "Documented test reports",
+    ],
+    image: "/photos/area-testing.jpg",
+    imageAlt: "Pressure gauges on industrial machinery (illustrative image)",
+  },
+  {
+    id: "hvac-crane",
+    title: "HVAC and Crane Installation",
+    icon: "wind",
+    summary:
+      "Installation, commissioning and maintenance of ventilation, air-conditioning and overhead lifting systems.",
+    scope: [
+      "Ducting and air handling units",
+      "Ventilation and cooling systems",
+      "Overhead (EOT) crane erection",
+      "Gantry cranes and hoists",
+      "Load testing and commissioning",
+      "Annual maintenance support",
+    ],
+    whatWeDo: [
+      "Erection and installation",
+      "Repair and overhauling",
+      "Maintenance and annual support",
+      "Supply of spares",
+    ],
+    image: "/photos/area-crane.jpg",
+    imageAlt: "Gantry crane over a factory floor (illustrative image)",
+  },
+];
 
 /** Banner content for each inner page. */
 export const pages = {
@@ -831,20 +1012,6 @@ export const pages = {
     description:
       "RnH Engineering & Projects was incorporated in November 2026. Our project references are being compiled.",
     image: "/photos/service-erection.jpg",
-  },
-  privacy: {
-    index: "",
-    eyebrow: "Privacy Policy",
-    title: "Privacy policy.",
-    description: "How we collect, use and protect the information you share with us.",
-    image: "/photos/service-design.jpg",
-  },
-  terms: {
-    index: "",
-    eyebrow: "Terms of Service",
-    title: "Terms of service.",
-    description: "The terms that apply when you use this website.",
-    image: "/photos/service-design.jpg",
   },
 } as const;
 

@@ -2,7 +2,7 @@
 
 Corporate website for **RnH Engineering & Projects Private Limited** — engineering, fabrication, erection, testing and maintenance from concept to commissioning.
 
-Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4** and **Framer Motion**. Copy comes from the official company profile (Rv4). Photographs in `public/photos/` are illustrative stock photos from Unsplash (free under the Unsplash License); the site says so in the footer. Replace them with real project photos when available.
+Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4** and **Framer Motion**. Copy comes from the official company profile (Rv4). Photographs in `public/photos/` are illustrative stock photos from Unsplash (free under the Unsplash License). Replace them with real project photos when available.
 
 ## Quick start
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, ChevronRight } from "lucide-react";
-import { navLinks } from "@/lib/content";
+import { siteLinks } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -75,7 +75,7 @@ export default function NotFound() {
               Popular pages
             </p>
             <ul className="mt-2 grid grid-cols-2 gap-0.5">
-              {navLinks.slice(1).map((link) => (
+              {siteLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

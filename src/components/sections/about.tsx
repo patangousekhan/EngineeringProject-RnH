@@ -7,13 +7,11 @@ import { ImageReveal, Reveal, SplitWords } from "@/components/motion";
 
 const glance: [string, string][] = [
   ["Company", company.name],
-  ["Incorporated", company.established],
   ["CIN", company.cin],
   ["GSTIN", company.gstin],
   ["Head Office", company.headOffice.lines.join(" ")],
   ["Central Office", company.centralOffice.lines.join(" ")],
   ["Core Business", "Engineering, fabrication, erection, testing and maintenance"],
-  ["Contract Models", company.contractModels.join(" · ")],
   ["Disciplines", company.disciplinesList.join(" · ")],
 ];
 
