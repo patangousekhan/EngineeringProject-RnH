@@ -346,137 +346,6 @@ export const capabilityBlocks = [
   },
 ] as const;
 
-export const workAreas = [
-  {
-    id: "01",
-    icon: "fan",
-    title: "Rotating Equipment",
-    summary:
-      "Erection, alignment, overhauling, repair and maintenance of rotating machinery in process plants, mills and utilities, with spares supply to keep your plant running.",
-    scope: [
-      "Pumps and compressors",
-      "Fans, blowers and agitators",
-      "Turbines and gearboxes",
-      "Motors, couplings and bearings",
-      "Alignment, balancing and vibration checks",
-    ],
-    whatWeDo: [
-      "Erection and installation",
-      "Repair and overhauling",
-      "Maintenance and shutdown support",
-      "Supply of spares and materials",
-    ],
-  },
-  {
-    id: "02",
-    icon: "cylinder",
-    title: "Static Equipment",
-    summary:
-      "Fabrication, erection, repair and maintenance of static equipment, including modification, retrofitting and shutdown work on existing plant.",
-    scope: [
-      "Pressure vessels and columns",
-      "Storage tanks and silos",
-      "Heat exchangers and coolers",
-      "Hoppers, chutes and ducting",
-      "Repair, retrofit and modification",
-    ],
-    whatWeDo: [
-      "Erection and installation",
-      "Repair and modification",
-      "Maintenance and shutdown support",
-      "Supply of materials and fittings",
-    ],
-  },
-  {
-    id: "03",
-    icon: "waypoints",
-    title: "Fabrication and Piping",
-    summary:
-      "Workshop and site fabrication of process and utility piping, spools and skids, with welding to approved procedures, testing and erection.",
-    scope: [
-      "Process and utility piping",
-      "Pipe spools, skids and supports",
-      "Welding to approved procedures",
-      "Machining and fitting",
-      "Hydro and pressure testing of piping",
-    ],
-    whatWeDo: [
-      "Erection and installation",
-      "Repair and overhauling",
-      "Maintenance and shutdown support",
-      "Supply of spares and materials",
-    ],
-  },
-  {
-    id: "04",
-    icon: "blocks",
-    title: "Structural and Material Building",
-    summary:
-      "Fabrication and erection of structural steel and material handling structures for plants, sheds and industrial buildings.",
-    scope: [
-      "Structural steel, platforms and stairs",
-      "Pipe racks and equipment supports",
-      "Conveyor galleries, hoppers and chutes",
-      "Roofing, cladding and sheds",
-      "Crane-assisted erection and alignment",
-    ],
-    whatWeDo: [
-      "Fabrication and erection",
-      "Repair and strengthening",
-      "Maintenance and inspection",
-      "Supply of steel and materials",
-    ],
-  },
-  {
-    id: "05",
-    icon: "zap",
-    title: "Electrical and Instrumentation",
-    summary:
-      "Installation, repair and maintenance of electrical and instrumentation systems, with calibration and loop checking.",
-    scope: [
-      "Transformers, panels and switchgear",
-      "Cabling, trays and earthing",
-      "Motors and drives",
-      "Transmitters and gauges",
-      "Control valves and loops",
-      "Calibration and commissioning",
-    ],
-    whatWeDo: ["Erection", "Repair", "Maintenance", "Supply"],
-  },
-  {
-    id: "06",
-    icon: "gauge",
-    title: "Mechanical and Electrical Testing",
-    summary:
-      "Testing to verify safety and performance before handover, with clear records and reports.",
-    scope: [
-      "Hydro and pressure testing",
-      "All electrical testing",
-      "Insulation and continuity tests",
-      "Earth resistance testing",
-      "Performance and run tests",
-      "DT and NDT tests",
-    ],
-    whatWeDo: ["Erection", "Repair", "Maintenance", "Supply"],
-  },
-  {
-    id: "07",
-    icon: "wind",
-    title: "HVAC and Crane Installation",
-    summary:
-      "Installation, commissioning and maintenance of ventilation, air-conditioning and overhead lifting systems.",
-    scope: [
-      "Ducting and air handling units",
-      "Ventilation and cooling systems",
-      "Overhead (EOT) crane erection",
-      "Gantry cranes and hoists",
-      "Load testing and commissioning",
-      "Annual maintenance support",
-    ],
-    whatWeDo: ["Erection", "Repair", "Maintenance", "Supply"],
-  },
-] as const;
-
 export const testing = {
   groups: [
     {
@@ -764,13 +633,21 @@ export const projects: Project[] = [];
 /** Client logos, shown only when added (path to an image in /public). */
 export const clients: { name: string; logo: string }[] = [];
 
-/** Header menu. Home is reached through the logo. */
+/** Header menu on inner pages. */
 export const navLinks = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/industries", label: "Industries" },
+  { href: "/quality-safety", label: "Quality & Safety" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
+
+/** Shorter header menu on the home page. */
+export const homeNavLinks = navLinks.filter(
+  (l) => l.href !== "/industries" && l.href !== "/quality-safety"
+);
 
 /** Footer and 404 page: every page of the site. */
 export const siteLinks = [
@@ -786,6 +663,8 @@ export const siteLinks = [
 export type AreaOfWork = {
   id: string;
   title: string;
+  /** Short label for the tab button. */
+  tab: string;
   icon: string;
   summary: string;
   scope: string[];
@@ -798,6 +677,7 @@ export type AreaOfWork = {
 export const areasOfWork: AreaOfWork[] = [
   {
     id: "rotating",
+    tab: "Rotating Equipment",
     title: "Rotating Equipment",
     icon: "fan",
     summary:
@@ -820,6 +700,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "static",
+    tab: "Static Equipment",
     title: "Static Equipment",
     icon: "cylinder",
     summary:
@@ -842,6 +723,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "piping",
+    tab: "Fabrication & Piping",
     title: "Fabrication and Piping",
     icon: "flame",
     summary:
@@ -864,6 +746,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "structural",
+    tab: "Structural",
     title: "Structural and Material Building",
     icon: "building",
     summary:
@@ -886,6 +769,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "electrical",
+    tab: "Electrical & Instrumentation",
     title: "Electrical and Instrumentation",
     icon: "zap",
     summary:
@@ -909,6 +793,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "testing",
+    tab: "Testing",
     title: "Mechanical and Electrical Testing",
     icon: "gauge",
     summary:
@@ -932,6 +817,7 @@ export const areasOfWork: AreaOfWork[] = [
   },
   {
     id: "hvac-crane",
+    tab: "HVAC & Crane",
     title: "HVAC and Crane Installation",
     icon: "wind",
     summary:

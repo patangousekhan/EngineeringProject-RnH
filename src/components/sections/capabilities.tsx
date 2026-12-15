@@ -1,24 +1,14 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { capabilityBlocks, workAreas } from "@/lib/content";
+import { areasOfWork, capabilityBlocks } from "@/lib/content";
 import { Icon } from "@/components/icons";
 import { SectionHeading } from "@/components/section-heading";
-import { EASE, ImageReveal, Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { cn } from "@/lib/utils";
+import { ImageReveal, Reveal, Stagger, StaggerItem } from "@/components/motion";
 
-const ACTIVITIES = ["Erection", "Repair", "Maintenance", "Supply"];
 const DEALS_WITH = ["Fabrication", "Erection", "Repair", "Testing", "Maintenance", "Supply"];
 
 export function Capabilities({ index = "06" }: { index?: string } = {}) {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
-  const area = workAreas[active];
-
   return (
     <section id="capabilities" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="container-x">
@@ -93,159 +83,27 @@ export function Capabilities({ index = "06" }: { index?: string } = {}) {
           </Reveal>
         </div>
 
-        {/* Areas of work explorer */}
-        <div className="mt-24 sm:mt-28">
-          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-amber-700 uppercase">
-                Our areas of work
-              </p>
-              <h3 className="mt-3 font-display text-2xl font-semibold text-navy-900 sm:text-3xl">
-                Seven disciplines, end to end.
-              </h3>
-            </div>
-            <p className="max-w-sm text-sm text-steel-600">
-              Select an area to view its scope of work and what we deliver.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid lg:grid-cols-12">
-            {/* Tabs */}
-            <div
-              role="tablist"
-              aria-label="Areas of work"
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:col-span-4 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-steel-200 lg:px-0 lg:pb-0"
-            >
-              {workAreas.map((a, i) => {
-                const isActive = i === active;
-                return (
-                  <button
-                    key={a.id}
-                    id={`area-tab-${i}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls="area-panel"
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={() => setActive(i)}
-                    onKeyDown={(e) => {
-                      const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
-                      if (!keys.includes(e.key)) return;
-                      e.preventDefault();
-                      const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-                      const next = (i + dir + workAreas.length) % workAreas.length;
-                      setActive(next);
-                      document.getElementById(`area-tab-${next}`)?.focus();
-                    }}
-                    className={cn(
-                      "group relative flex shrink-0 items-center gap-4 border px-4 py-3 text-left transition-colors duration-300 lg:border-0 lg:border-b lg:border-steel-200 lg:px-5 lg:py-5",
-                      isActive
-                        ? "border-navy-900 bg-navy-900 text-white lg:bg-navy-900"
-                        : "border-steel-200 bg-white text-navy-900 hover:bg-paper"
-                    )}
-                  >
-                    <span className={cn("font-mono text-[11px]", isActive ? "text-amber" : "text-steel-400")}>
-                      {a.id}
-                    </span>
-                    <Icon
-                      name={a.icon}
-                      className={cn("hidden size-5 lg:block", isActive ? "text-amber" : "text-steel-500")}
-                    />
-                    <span className="font-display text-base font-semibold whitespace-nowrap lg:text-xl lg:whitespace-normal">
-                      {a.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Datasheet */}
-            <div
-              id="area-panel"
-              role="tabpanel"
-              aria-labelledby={`area-tab-${active}`}
-              className="blueprint-grid relative overflow-hidden bg-navy-950 text-white lg:col-span-8"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={area.id}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="relative flex h-full flex-col"
-                >
-                  <Icon
-                    name={area.icon}
-                    className="pointer-events-none absolute -right-10 -bottom-10 size-72 text-white/[0.04]"
-                    strokeWidth={1}
-                  />
-                  <div className="flex items-center justify-between border-b border-white/10 px-7 py-4 sm:px-10">
-                    <p className="font-mono text-[11px] tracking-[0.22em] text-amber-300 uppercase">
-                      Area {area.id} / 07
-                    </p>
-                    <p className="hidden font-mono text-[11px] tracking-[0.18em] text-white/40 uppercase sm:block">
-                      {ACTIVITIES.join(" · ")}
-                    </p>
-                  </div>
-
-                  <div className="relative flex-1 p-7 sm:p-10">
-                    <div className="flex items-start gap-5">
-                      <span className="hidden size-14 shrink-0 items-center justify-center bg-amber text-navy-950 sm:flex">
-                        <Icon name={area.icon} className="size-6" />
-                      </span>
-                      <div>
-                        <h4 className="font-display text-2xl font-semibold sm:text-3xl">{area.title}</h4>
-                        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-white/70">
-                          {area.summary}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-10 grid gap-10 sm:grid-cols-[1.3fr_1fr]">
-                      <div>
-                        <p className="border-b border-white/10 pb-3 font-mono text-[11px] tracking-[0.22em] text-white/50 uppercase">
-                          Scope of work
-                        </p>
-                        <ul className="mt-2">
-                          {area.scope.map((s, i) => (
-                            <li key={s} className="flex items-baseline gap-4 border-b border-white/[0.07] py-3 text-[14px]">
-                              <span className="font-mono text-[10px] text-amber">{String(i + 1).padStart(2, "0")}</span>
-                              {s}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="border-b border-white/10 pb-3 font-mono text-[11px] tracking-[0.22em] text-white/50 uppercase">
-                          What we do
-                        </p>
-                        <ul className="mt-4 flex flex-wrap gap-2 sm:flex-col sm:gap-0">
-                          {area.whatWeDo.map((w) => (
-                            <li
-                              key={w}
-                              className="flex items-center gap-3 border border-white/15 px-3 py-2 text-sm sm:border-0 sm:border-b sm:border-white/[0.07] sm:px-0 sm:py-3 sm:text-[15px]"
-                            >
-                              <span aria-hidden className="size-1.5 bg-amber" />
-                              {w}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href="/contact"
-                          className="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-amber-300 transition-colors hover:text-white"
-                        >
-                          Discuss this scope
-                          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+        {/* Areas of work: names only; the full tabs live on the home page */}
+        <Reveal className="mt-6 flex flex-col gap-5 border border-steel-200 bg-paper p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="font-mono text-[11px] tracking-[0.22em] text-amber-700 uppercase">Our areas of work</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {areasOfWork.map((a) => (
+                <li key={a.id} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-navy-900 ring-1 ring-steel-200">
+                  <Icon name={a.icon} className="size-3.5 text-amber-700" />
+                  {a.title}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+          <Link
+            href="/#areas-of-work"
+            className="group inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-md bg-navy-900 px-4 text-[13px] font-bold text-white transition-colors hover:bg-amber hover:text-navy-950 lg:self-auto"
+          >
+            View scope by area
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

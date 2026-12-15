@@ -116,7 +116,7 @@ export function WhyBento() {
           </Cell>
 
           <Cell icon="shield" title="Safety first">
-            <p>Every person goes home safe, every day.</p>
+            <p>Planned, permitted and briefed before work starts.</p>
             <p className="mt-auto flex flex-wrap gap-1.5 pt-5">
               <Pill tone="navy">Permit to work</Pill>
               <Pill>Toolbox talks</Pill>
