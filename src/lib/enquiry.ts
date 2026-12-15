@@ -1,4 +1,8 @@
-/** Shared enquiry validation, used by the contact form and the API route. */
+/** Enquiry form validation and delivery settings. */
+
+/** Web3Forms delivers each enquiry to the inbox linked to this access key. */
+export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+export const WEB3FORMS_ACCESS_KEY = "bdf92388-d3c1-49ae-9232-e4055c21cc3d";
 
 export type EnquiryInput = {
   name: string;

@@ -1,23 +1,9 @@
 import Image from "next/image";
-import { equipmentCare, industries } from "@/lib/content";
-import { Icon } from "@/components/icons";
+import { industries } from "@/lib/content";
 import { SectionHeading } from "@/components/section-heading";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { cn } from "@/lib/utils";
+import { Stagger, StaggerItem } from "@/components/motion";
 
-/* Bento rhythm on large screens: [2,1,1] [1,1,2] [2,2] */
-const span = [
-  "lg:col-span-2",
-  "",
-  "",
-  "",
-  "",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
-
-export function Industries({ index = "07" }: { index?: string } = {}) {
+export function Industries({ index = "01" }: { index?: string } = {}) {
   return (
     <section
       id="industries"
@@ -28,92 +14,54 @@ export function Industries({ index = "07" }: { index?: string } = {}) {
         <SectionHeading
           index={index}
           eyebrow="Where We Work"
-          title="Industries we serve."
-          description="Plant erection, shutdown maintenance, structures, piping and electrical work for the sectors that keep India running."
+          title="Industries we serve, and what we do in each."
+          description="Every plant is different. These are the jobs we typically take on in each sector."
           light
           aside={<span />}
         />
 
-        <Stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" gap={0.07}>
-          {industries.map((industry, i) => (
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" gap={0.06}>
+          {industries.map((industry) => (
             <StaggerItem
               key={industry.id}
-              className={cn(
-                "group relative h-72 overflow-hidden bg-navy-900 sm:h-80",
-                span[i]
-              )}
+              className="group flex flex-col overflow-hidden rounded-lg bg-graphite-900 ring-1 ring-white/10 transition-shadow duration-500 hover:ring-amber/60"
             >
-              <Image
-                src={industry.image}
-                alt={`${industry.title} — industrial facility`}
-                fill
-                className="object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.07]"
-                sizes={
-                  span[i]
-                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                }
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-navy-950/5 transition-opacity duration-500 group-hover:opacity-90"
-              />
-              <div className="absolute inset-0 flex flex-col justify-between p-6">
-                <span className="self-start bg-navy-950/60 px-2.5 py-1 font-mono text-[11px] text-amber backdrop-blur-sm">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={industry.image}
+                  alt={`${industry.title} (illustrative image)`}
+                  fill
+                  className="object-cover transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.07]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-graphite-900 via-graphite-900/20 to-transparent" />
+                <span className="absolute top-4 left-4 rounded bg-navy-950/70 px-2.5 py-1 font-mono text-[11px] text-amber backdrop-blur-sm">
                   {industry.id}
                 </span>
-                <div>
-                  <h3 className="font-display text-[1.45rem] leading-tight font-semibold">
-                    {industry.title}
-                  </h3>
-                  <span
-                    aria-hidden
-                    className="mt-3 block h-0.5 w-10 bg-amber transition-all duration-500 group-hover:w-20"
-                  />
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75 transition-all duration-500 lg:translate-y-2 lg:opacity-80 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                    {industry.detail}
-                  </p>
-                </div>
               </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        {/* Equipment care across sectors */}
-        <Reveal className="mt-14 border border-white/12 bg-graphite-900/60 backdrop-blur-sm">
-          <div className="border-b border-white/12 px-7 py-6 sm:px-10">
-            <p className="font-mono text-[11px] tracking-[0.22em] text-amber-300 uppercase">
-              Across all sectors
-            </p>
-            <h3 className="mt-2 font-display text-xl font-semibold sm:text-2xl">
-              {equipmentCare.title}
-            </h3>
-          </div>
-          <div className="grid md:grid-cols-3">
-            {equipmentCare.groups.map((group) => (
-              <div
-                key={group.title}
-                className="border-b border-white/12 p-7 last:border-b-0 sm:p-10 md:border-r md:border-b-0 md:last:border-r-0"
-              >
-                <div className="flex items-center gap-3">
-                  <Icon name={group.icon} className="size-6 text-amber" />
-                  <p className="font-display text-xl font-semibold">{group.title}</p>
-                </div>
-                <ul className="mt-5 space-y-2.5">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex gap-3 text-[14px] text-white/70">
-                      <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-amber" />
+              <div className="flex flex-1 flex-col px-6 pt-2 pb-6">
+                <h3 className="font-display text-[1.4rem] leading-tight font-semibold">
+                  {industry.title}
+                </h3>
+                <span
+                  aria-hidden
+                  className="mt-3 block h-0.5 w-10 bg-amber transition-all duration-500 group-hover:w-20"
+                />
+                <p className="mt-4 font-mono text-[10.5px] tracking-[0.2em] text-amber-300 uppercase">
+                  Typical scope
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {industry.scope.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-[13.5px] leading-snug text-white/75">
+                      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 bg-amber" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-          <p className="border-t border-white/12 px-7 py-5 text-sm text-white/60 italic sm:px-10">
-            {equipmentCare.note}
-          </p>
-        </Reveal>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );

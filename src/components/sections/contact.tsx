@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Globe,
+  X,
   Loader2,
   Mail,
   MapPin,
@@ -18,6 +19,8 @@ import { company, directors, serviceOptions } from "@/lib/content";
 import {
   emptyEnquiry,
   validateEnquiry,
+  WEB3FORMS_ACCESS_KEY,
+  WEB3FORMS_ENDPOINT,
   type EnquiryErrors,
   type EnquiryInput,
 } from "@/lib/enquiry";
@@ -25,7 +28,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { EASE, Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
-type Status = "idle" | "sending" | "sent" | "offline" | "error";
+type Status = "idle" | "sending" | "error";
 
 const offices = [company.headOffice, company.centralOffice];
 
@@ -128,6 +131,8 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
   const [serverMessage, setServerMessage] = useState("");
   const [office, setOffice] = useState(0);
   const [serviceFocused, setServiceFocused] = useState(false);
+  const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null);
+  const closePopup = useCallback(() => setSentTo(null), []);
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
@@ -141,9 +146,7 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
   }, []);
 
   useEffect(() => {
-    if (status === "sent" || status === "offline" || status === "error") {
-      statusRef.current?.focus();
-    }
+    if (status === "error") statusRef.current?.focus();
   }, [status]);
 
   function update<K extends keyof EnquiryInput>(key: K, value: string) {
@@ -184,36 +187,42 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
 
     setStatus("sending");
     setServerMessage("");
-    const honeypot =
-      (formRef.current?.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    const botcheck =
+      (formRef.current?.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked ?? false;
+    const v = Object.fromEntries(
+      Object.entries(values).map(([k, val]) => [k, val.trim()])
+    ) as EnquiryInput;
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New website enquiry: ${v.service || "General"} (${v.name}${v.companyName ? `, ${v.companyName}` : ""})`,
+          from_name: "RnH Website",
+          botcheck,
+          name: v.name,
+          email: v.email,
+          phone: v.phone || "Not provided",
+          company: v.companyName || "Not provided",
+          service: v.service || "Not specified",
+          message: v.message,
+          page: window.location.href,
+        }),
       });
-      const json = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        code?: string;
-        error?: string;
-        fieldErrors?: EnquiryErrors;
-      };
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
 
-      if (res.ok && json.ok) {
-        setStatus("sent");
+      if (res.ok && json.success) {
+        setSentTo({ name: v.name.split(" ")[0], email: v.email });
+        reset();
         return;
       }
-      if (json.code === "not_configured") {
-        setStatus("offline");
-        return;
-      }
-      if (json.fieldErrors) setErrors(json.fieldErrors);
       setStatus("error");
-      setServerMessage(json.error || "Something went wrong. Please call or email us directly.");
+      setServerMessage(json.message || "We couldn't send your enquiry right now. Please try again, or contact us directly.");
     } catch {
       setStatus("error");
-      setServerMessage("We couldn't reach the server. Please check your connection, or call or email us directly.");
+      setServerMessage("We couldn't reach the server. Please check your connection and try again, or contact us directly.");
     }
   }
 
@@ -222,6 +231,7 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
     setErrors({});
     setTouched({});
     setStatus("idle");
+    formRef.current?.reset();
   }
 
   const current = offices[office];
@@ -360,37 +370,10 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
               <p className="font-mono text-[11px] tracking-[0.22em] text-amber-700 uppercase">Project enquiry</p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-navy-900">Tell us about your requirement.</h3>
 
-              <AnimatePresence mode="wait" initial={false}>
-                {status === "sent" ? (
-                  <motion.div
-                    key="sent"
-                    ref={statusRef}
-                    tabIndex={-1}
-                    role="status"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    className="mt-10 border border-emerald-600/30 bg-emerald-50 p-8 outline-none"
-                  >
-                    <CheckCircle2 className="size-10 text-emerald-700" strokeWidth={1.5} aria-hidden />
-                    <p className="mt-4 font-display text-xl font-semibold text-navy-900">Enquiry received.</p>
-                    <p className="mt-2 text-[14px] text-steel-600">
-                      Thank you, {values.name.split(" ")[0]}. Your enquiry has been delivered to our team and we will reply to {values.email}.
-                    </p>
-                    <button type="button" onClick={reset} className="mt-6 text-sm font-bold text-navy-900 underline decoration-amber decoration-2 underline-offset-4">
-                      Send another enquiry
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
+                  <form
                     ref={formRef}
                     noValidate
                     onSubmit={onSubmit}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
                     className="mt-5 grid gap-3 sm:grid-cols-2"
                   >
                     <Field id="name" label="Your Name" required error={errors.name}>
@@ -427,11 +410,7 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
                       <textarea {...fieldProps("message")} rows={4} placeholder="Enter your scope, site location, timeline and contract model" className={cn(inputClass(!!errors.message), "h-auto resize-y pt-6")} onChange={(e) => update("message", e.target.value)} />
                     </Field>
 
-                    {/* Honeypot */}
-                    <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                      <label htmlFor="website">Website</label>
-                      <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-                    </div>
+                    <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden />
 
                     <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                       <p className="text-xs text-steel-500">Fields marked * are required.</p>
@@ -455,41 +434,96 @@ export function Contact({ index = "11" }: { index?: string } = {}) {
                     </div>
 
                     <div aria-live="polite" className="sm:col-span-2">
-                      {status === "offline" ? (
-                        <div ref={statusRef} tabIndex={-1} className="border border-amber/50 bg-amber/10 p-5 outline-none">
-                          <p className="font-semibold text-navy-900">Online submission isn&apos;t connected yet.</p>
-                          <p className="mt-1 text-sm text-steel-600">
-                            Your enquiry has <strong>not</strong> been sent. Send it by email in one click — we&apos;ve pre-filled everything you entered — or call us on {company.phone}.
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-3">
-                            <a href={mailtoFor(values)} className="inline-flex h-11 items-center gap-2 bg-amber px-5 text-sm font-bold text-navy-950 transition-colors hover:bg-amber-300">
-                              <Mail className="size-4" aria-hidden />
-                              Send by email
-                            </a>
-                            <a href={company.phoneHref} className="inline-flex h-11 items-center gap-2 border border-navy-900/20 px-5 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900">
-                              <Phone className="size-4" aria-hidden />
-                              Call us
-                            </a>
-                          </div>
-                        </div>
-                      ) : null}
                       {status === "error" ? (
                         <div ref={statusRef} tabIndex={-1} role="alert" className="flex gap-3 border border-destructive/40 bg-destructive/5 p-5 text-sm text-navy-900 outline-none">
                           <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />
-                          <p>
-                            {serverMessage}{" "}
-                            <a href={`mailto:${company.email}`} className="font-semibold underline underline-offset-2">{company.email}</a>
-                          </p>
+                          <div>
+                            <p>{serverMessage}</p>
+                            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+                              <a href={mailtoFor(values)} className="underline decoration-amber underline-offset-4">Send by email instead</a>
+                              <a href={company.phoneHref} className="underline decoration-amber underline-offset-4">Call {company.phone}</a>
+                            </div>
+                          </div>
                         </div>
                       ) : null}
                     </div>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                  </form>
             </div>
           </Reveal>
         </div>
       </div>
+
+      <AnimatePresence>
+        {sentTo ? <SentPopup name={sentTo.name} email={sentTo.email} onClose={closePopup} /> : null}
+      </AnimatePresence>
     </section>
+  );
+}
+
+function SentPopup({ name, email, onClose }: { name: string; email: string; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    const timer = window.setTimeout(onClose, 9000);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/45 p-4 backdrop-blur-[2px]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="enquiry-sent-title"
+        aria-describedby="enquiry-sent-text"
+        onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 16, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        className="relative w-full max-w-sm overflow-hidden rounded-lg bg-white p-6 text-center shadow-2xl"
+      >
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-amber" />
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-md text-steel-500 transition-colors hover:bg-paper hover:text-navy-900"
+        >
+          <X className="size-4" aria-hidden />
+        </button>
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-50">
+          <CheckCircle2 className="size-7 text-emerald-600" strokeWidth={1.75} aria-hidden />
+        </span>
+        <p id="enquiry-sent-title" className="mt-4 font-display text-xl font-semibold text-navy-900">
+          Enquiry sent
+        </p>
+        <p id="enquiry-sent-text" className="mt-1.5 text-[13.5px] leading-relaxed text-steel-600">
+          Thank you, {name}. We have received your enquiry and will reply to{" "}
+          <span className="font-semibold text-navy-900">{email}</span> shortly.
+        </p>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          className="mt-5 inline-flex h-10 w-full items-center justify-center rounded-md bg-navy-900 text-[13px] font-bold text-white transition-colors hover:bg-amber hover:text-navy-950"
+        >
+          Done
+        </button>
+      </motion.div>
+    </motion.div>
   );
 }

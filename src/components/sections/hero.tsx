@@ -40,8 +40,8 @@ export function Hero() {
         style={reduce ? undefined : { y: imageY }}
       >
         <Image
-          src="/hero-workshop.jpeg"
-          alt="RnH teams lifting rotating equipment, working on a process structure and commissioning instrumentation"
+          src="/photos/hero.jpg"
+          alt="Industrial process plant at night (illustrative image)"
           fill
           preload
           fetchPriority="high"

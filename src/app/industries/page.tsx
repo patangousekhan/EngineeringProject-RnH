@@ -1,19 +1,22 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { Industries } from "@/components/sections/industries";
+import { CtaBand } from "@/components/sections/cta-band";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Industries",
   description:
-    "Steel, power and renewables, oil and gas, mining, oxygen plants, cement, manufacturing and commercial establishments.",
-  alternates: { canonical: "/industries" },
-};
+    "Typical scope for steel, power and renewables, oil and gas, mining, oxygen plants, cement, manufacturing and commercial establishments.",
+  path: "/industries",
+  image: "/photos/industry-steel.jpg",
+});
 
 export default function IndustriesPage() {
   return (
     <>
       <PageHero page="industries" />
       <Industries index="01" />
+      <CtaBand />
     </>
   );
 }

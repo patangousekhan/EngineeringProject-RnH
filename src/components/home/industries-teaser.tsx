@@ -11,7 +11,7 @@ export function IndustriesTeaser() {
       <div aria-hidden className="blueprint-grid absolute inset-0 opacity-50" />
       <div className="container-x relative">
         <SectionHeading
-          index="04"
+          index="03"
           eyebrow="Industries"
           title="Built for the sectors that keep India running."
           light
@@ -48,9 +48,6 @@ export function IndustriesTeaser() {
                   <h3 className="mt-1 font-display text-base leading-tight font-semibold sm:text-lg">
                     {industry.title}
                   </h3>
-                  <p className="mt-1 hidden text-[12.5px] leading-snug text-white/65 sm:line-clamp-1 sm:block">
-                    {industry.detail}
-                  </p>
                 </div>
               </Link>
             </StaggerItem>

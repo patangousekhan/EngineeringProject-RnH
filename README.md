@@ -2,7 +2,7 @@
 
 Corporate website for **RnH Engineering & Projects Private Limited** — engineering, fabrication, erection, testing and maintenance from concept to commissioning.
 
-Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4** and **Framer Motion**. All copy and imagery come from the official company profile (Rv4).
+Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4** and **Framer Motion**. Copy comes from the official company profile (Rv4). Photographs in `public/photos/` are illustrative stock photos from Unsplash (free under the Unsplash License); the site says so in the footer. Replace them with real project photos when available.
 
 ## Quick start
 
@@ -26,37 +26,34 @@ Everything shown on the site lives in `src/lib/content.ts`:
 | Project portfolio | `projects` — empty for now; add entries and the cards appear |
 | Client logos | `clients` — empty for now |
 | ISO certificates | `qhse.showCertifications` — **off** until certificates are confirmed |
-| Social links (footer) | `company.social` — empty, shown only when added |
+| Social links (footer) | `company.social` — LinkedIn |
+| CIN and GSTIN | `company.cin`, `company.gstin` |
+| Industry typical scope | `industries[].scope` |
 
 ## Contact form
 
-The form posts to `POST /api/contact` (validated on both client and server, same-origin only, with a honeypot for bots).
+The enquiry form posts straight from the browser to [Web3Forms](https://web3forms.com), which emails each enquiry to the inbox linked to the access key in `src/lib/enquiry.ts`. The key is designed to be public. Spam is filtered with Web3Forms' `botcheck` honeypot.
 
-To deliver enquiries, set an environment variable on the server:
-
-```
-CONTACT_WEBHOOK_URL=https://...   # any endpoint that accepts a JSON POST
-```
-
-This works with Formspree, a Make / Zapier webhook, or your own CRM endpoint. Until it is set, the form tells the visitor that online submission isn't connected and offers a one-click pre-filled email to `info.rnheprojects@gmail.com`. It never shows a false "sent" message.
+On success the visitor sees a confirmation popup and the form is cleared. On failure they see the error with one-click email and call options.
 
 ## Structure
 
 ```
 src/
-  app/                 layout (fonts, SEO, intro curtain), page, /api/contact
+  app/                 layout (fonts, SEO, intro curtain), pages, /privacy, /terms
   components/
     layout/            header (sticky, scroll-spy), footer, back-to-top
-    sections/          hero, about, vision, leadership, why-choose, services,
+    sections/          hero, about, vision, leadership, services,
                        capabilities, testing, industries, process, qhse,
                        portfolio, cta-band, contact
     motion.tsx         Reveal, Stagger, ImageReveal, SplitWords, Parallax
     icons.tsx          icon map used by content.ts
   lib/content.ts       all site copy
-  lib/enquiry.ts       shared form validation
+  lib/enquiry.ts       form validation and Web3Forms settings
+  lib/seo.ts           per-page title, description and sharing tags
 public/
-  hero-workshop.jpeg   hero background (original, unchanged)
-  images/              photos extracted from the company profile PDF
+  photos/              illustrative HD photos (Unsplash)
+  images/              logos
 ```
 
 ## Notes

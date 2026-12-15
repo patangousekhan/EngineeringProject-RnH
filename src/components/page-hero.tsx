@@ -63,6 +63,7 @@ export function PageHero({
           {children ? <Reveal delay={0.4}>{children}</Reveal> : null}
         </div>
 
+        {index ? (
         <Reveal delay={0.35} direction="left" className="hidden lg:col-span-4 lg:block">
           <div className="ml-auto max-w-xs border-l border-white/15 pl-6">
             <p
@@ -72,10 +73,11 @@ export function PageHero({
               {index}
             </p>
             <p className="mt-4 font-mono text-[10.5px] leading-relaxed tracking-[0.18em] text-white/55 uppercase">
-              {company.disciplines.join(" · ")}
+              {company.shortName} Engineering &amp; Projects
             </p>
           </div>
         </Reveal>
+        ) : null}
       </div>
 
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-amber via-amber/40 to-transparent" />

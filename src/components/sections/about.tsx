@@ -3,18 +3,13 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { about, company } from "@/lib/content";
 import { Eyebrow } from "@/components/section-heading";
-import {
-  DrawLine,
-  ImageReveal,
-  Reveal,
-  SplitWords,
-  Stagger,
-  StaggerItem,
-} from "@/components/motion";
+import { ImageReveal, Reveal, SplitWords } from "@/components/motion";
 
 const glance: [string, string][] = [
   ["Company", company.name],
-  ["Established", company.established],
+  ["Incorporated", company.established],
+  ["CIN", company.cin],
+  ["GSTIN", company.gstin],
   ["Head Office", company.headOffice.lines.join(" ")],
   ["Central Office", company.centralOffice.lines.join(" ")],
   ["Core Business", "Engineering, fabrication, erection, testing and maintenance"],
@@ -46,32 +41,16 @@ export function About({ index = "01" }: { index?: string } = {}) {
               <p>{about.body[2]}</p>
             </Reveal>
 
-            <Reveal delay={0.15} className="mt-10">
-              <p className="font-mono text-[11px] tracking-[0.2em] text-steel-500 uppercase">
-                Contract models
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {company.contractModels.map((m) => (
-                  <li
-                    key={m}
-                    className="border border-navy-900/15 bg-white px-3.5 py-2 text-sm font-semibold text-navy-900"
-                  >
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
             <Reveal delay={0.2} className="mt-10">
               <Link
-                href="/leadership"
+                href="#leadership"
                 className="group inline-flex items-center gap-4 text-sm font-bold tracking-wide text-navy-900"
               >
                 <span className="flex size-12 items-center justify-center bg-navy-900 text-white transition-colors duration-300 group-hover:bg-amber group-hover:text-navy-950">
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
                 </span>
                 <span className="border-b border-navy-900/20 pb-1 transition-colors group-hover:border-amber">
-                  Our vision & leadership
+                  Meet our directors
                 </span>
               </Link>
             </Reveal>
@@ -82,8 +61,8 @@ export function About({ index = "01" }: { index?: string } = {}) {
             <div className="corner-marks relative ml-4 sm:ml-10">
               <ImageReveal className="relative aspect-[4/4.2] overflow-hidden bg-navy-900">
                 <Image
-                  src="/img-piping.jpeg"
-                  alt="RnH engineers supervising crane-assisted structural steel erection"
+                  src="/photos/about.jpg"
+                  alt="Interior of a heavy industrial plant (illustrative image)"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 46vw"
@@ -108,38 +87,8 @@ export function About({ index = "01" }: { index?: string } = {}) {
           </div>
         </div>
 
-        {/* Five disciplines chain */}
-        <div className="mt-24 sm:mt-28">
-          <div className="flex items-end justify-between gap-6">
-            <Reveal>
-              <p className="font-display text-xl font-semibold text-navy-900 sm:text-2xl">
-                Five disciplines. One accountable team.
-              </p>
-            </Reveal>
-          </div>
-          <DrawLine className="mt-6 h-px bg-navy-900/15" />
-          <Stagger className="grid sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-navy-900/10" gap={0.1}>
-            {about.pillars.map((pillar, i) => (
-              <StaggerItem
-                key={pillar.title}
-                className="group relative border-b border-navy-900/10 py-7 sm:pr-6 lg:border-b-0 lg:px-6 lg:first:pl-0"
-              >
-                <span
-                  aria-hidden
-                  className="absolute -top-px left-0 h-0.5 w-0 bg-amber transition-all duration-500 group-hover:w-full"
-                />
-                <p className="font-mono text-xs text-amber-700">0{i + 1}</p>
-                <p className="mt-3 font-display text-xl font-semibold text-navy-900">
-                  {pillar.title}
-                </p>
-                <p className="mt-2 text-sm text-steel-600">{pillar.detail}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-
         {/* Company at a glance — drawing title block */}
-        <Reveal className="mt-14 grid border border-navy-900/15 bg-white lg:grid-cols-[1.35fr_0.65fr]">
+        <Reveal className="mt-20 grid border border-navy-900/15 bg-white lg:grid-cols-[1.35fr_0.65fr]">
           <div className="border-b border-navy-900/15 lg:border-r lg:border-b-0">
             <div className="flex items-center justify-between border-b border-navy-900/15 px-6 py-4 sm:px-8">
               <p className="font-mono text-[11px] tracking-[0.22em] text-navy-900 uppercase">

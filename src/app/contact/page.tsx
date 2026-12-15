@@ -1,21 +1,20 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { Contact } from "@/components/sections/contact";
-import { CtaBand } from "@/components/sections/cta-band";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us",
   description:
-    "Contact RnH Engineering & Projects — phone, email, office addresses and an enquiry form.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact RnH Engineering & Projects: phone, email, office addresses and an enquiry form.",
+  path: "/contact",
+  image: "/photos/service-project.jpg",
+});
 
 export default function ContactPage() {
   return (
     <>
       <PageHero page="contact" />
       <Contact index="01" />
-      <CtaBand />
     </>
   );
 }

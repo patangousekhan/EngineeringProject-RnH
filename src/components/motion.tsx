@@ -7,7 +7,7 @@ import {
   useTransform,
   type HTMLMotionProps,
 } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { Fragment, useRef, type ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -181,24 +181,21 @@ export function SplitWords({
         show: { transition: { staggerChildren: 0.07, delayChildren: delay } },
       }}
     >
-      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
-        <span
-          key={`${word}-${i}`}
-          aria-hidden
-          className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-        >
-          <motion.span
-            className={`inline-block ${wordClassName ?? ""}`}
-            variants={{
-              hidden: { y: "110%" },
-              show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
-            }}
-          >
-            {word}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
-        </span>
+        <Fragment key={`${word}-${i}`}>
+          <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <motion.span
+              className={`inline-block ${wordClassName ?? ""}`}
+              variants={{
+                hidden: { y: "110%" },
+                show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </motion.span>
   );

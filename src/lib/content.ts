@@ -52,23 +52,22 @@ export const company = {
     "Piping",
     "Instrumentation",
   ],
-  /**
-   * Social profiles shown in the footer.
-   * TODO: replace each href with the company's real profile URL
-   * (these currently point to the platform home pages as placeholders).
-   */
+  /** Registration details (from the certificate of incorporation and GST registration). */
+  cin: "U71100KA2026PTC232138",
+  gstin: "29AAQCR5847P1Z5",
+  /** Social profiles shown in the footer. Add only real company pages. */
   social: [
-    { key: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-    { key: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
-    { key: "x", label: "X", href: "https://x.com/" },
-    { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-  ] as { key: "instagram" | "facebook" | "x" | "linkedin"; label: string; href: string }[],
+    {
+      key: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/rnheprojects",
+    },
+  ] as { key: "linkedin"; label: string; href: string }[],
   /** WhatsApp support (number in international format, digits only). */
   whatsapp: {
     number: "919187808100",
-    message: "Hey, how can I help you?",
+    message: "Hello RnH, I would like to enquire about ",
   },
-  /** Legal pages — content to be added later; they show the 404 page for now. */
   legal: [
     { label: "Terms of Service", href: "/terms" },
     { label: "Privacy Policy", href: "/privacy" },
@@ -79,7 +78,7 @@ export const about = {
   title: "Designed, built and installed under one roof.",
   body: [
     "RnH Engineering & Projects Private Limited is an engineering, fabrication, erection, testing and maintenance company headquartered in Kampli, Hospet, Bellary, Karnataka, with a central office at Tornagallu, Sandur Taluk.",
-    "We combine in-house design and consultancy with fabrication, erection, commissioning, repair and long-term maintenance — giving clients a single accountable engineering partner from concept to handover.",
+    "We combine engineering design and consultancy with fabrication, erection, commissioning, repair and long-term maintenance — giving clients a single accountable engineering partner from concept to handover.",
     "We serve industrial plants, manufacturing units, infrastructure projects and commercial establishments across mechanical, electrical, civil, structural, piping and instrumentation disciplines, on Turnkey, EPC, LSTK, BOT/BOOT and Man-days contract models, in India and abroad.",
   ],
   pillars: [
@@ -124,7 +123,7 @@ export const directors = [
     heading: "Safe people. Strong engineering.",
     message: [
       "Strong engineering starts with skilled people and a safe, disciplined workplace. Every job is planned carefully, procedures are followed, and every team member is encouraged to speak up when something is not right.",
-      "We invest in training, respect your schedule, and stand behind our work long after handover. Your plant's safety and performance are our responsibility — and we take that seriously every day.",
+      "We invest in training, respect your schedule, and stand behind our work after handover. Your plant's safety and performance are our responsibility — and we take that seriously every day.",
     ],
   },
 ];
@@ -163,58 +162,14 @@ export const visionMission = {
   ],
 } as const;
 
-export const whyChoose = [
-  {
-    icon: "share",
-    title: "Single-Point Responsibility",
-    detail:
-      "Engineering, fabrication, erection and testing under one accountable partner.",
-  },
-  {
-    icon: "compass",
-    title: "In-House Engineering",
-    detail:
-      "Design, detailing and technical review carried out by our own engineers.",
-  },
-  {
-    icon: "factory",
-    title: "Workshop to Site",
-    detail: "Fabrication in our workshop and erection by our own site teams.",
-  },
-  {
-    icon: "hardhat",
-    title: "Skilled Field Teams",
-    detail: "Trained fitters, welders, riggers and electricians for site work.",
-  },
-  {
-    icon: "clipboard",
-    title: "Verified Quality",
-    detail: "Inspection plans, material traceability and documented testing.",
-  },
-  {
-    icon: "shield",
-    title: "Safety First",
-    detail: "Permits, toolbox talks and PPE discipline on every job.",
-  },
-  {
-    icon: "wrench",
-    title: "Long-Term Support",
-    detail: "Maintenance, shutdown and repair support after handover.",
-  },
-  {
-    icon: "clock",
-    title: "On-Time Delivery",
-    detail: "Planning and progress tracking to protect your schedule.",
-  },
-] as const;
-
 export const services = [
   {
     id: "01",
     icon: "compass",
     title: "Engineering Design & Consultancy",
-    image: "/img-services.jpeg",
-    imageAlt: "Engineering drawings, hard hat and plant design on a laptop",
+    short: "Feasibility, detailed design, drawings and technical audits.",
+    image: "/photos/service-design.jpg",
+    imageAlt: "Engineering drawings and design work (illustrative image)",
     detail:
       "Feasibility studies, conceptual and detailed engineering, drawings, layouts, specifications, calculations, design reviews, technical audits and cost estimation.",
     highlights: [
@@ -229,8 +184,9 @@ export const services = [
     id: "02",
     icon: "workflow",
     title: "Project Management & Execution",
-    image: "/images/service-project-management.jpeg",
-    imageAlt: "Project delivery timeline graphic",
+    short: "Turnkey, EPC and LSTK delivery with site supervision.",
+    image: "/photos/service-project.jpg",
+    imageAlt: "Cranes and scaffolding on a project site (illustrative image)",
     detail:
       "Turnkey, EPC, LSTK, BOT and BOOT delivery: procurement coordination, construction and contract management, site supervision, quality and safety management.",
     highlights: [
@@ -245,8 +201,9 @@ export const services = [
     id: "03",
     icon: "flame",
     title: "Fabrication & Manufacturing",
-    image: "/images/workshop.jpeg",
-    imageAlt: "Fabrication workshop with lathe, milling and welding sections",
+    short: "Steel structures, vessels, tanks, piping and panels.",
+    image: "/photos/service-fabrication.jpg",
+    imageAlt: "Steel fabrication and welding in a workshop (illustrative image)",
     detail:
       "Steel structures, pressure vessels, tanks, pipelines, process equipment, electrical panels and control systems, built to drawing and code.",
     highlights: [
@@ -261,8 +218,9 @@ export const services = [
     id: "04",
     icon: "construction",
     title: "Installation, Erection & Commissioning",
-    image: "/img-safety.jpeg",
-    imageAlt: "Process plant with pressure vessel, columns and control panels",
+    short: "Plant, equipment, piping and E&I erection to commissioning.",
+    image: "/photos/service-erection.jpg",
+    imageAlt: "Tower crane on a construction site (illustrative image)",
     detail:
       "Erection of plants, rotating and static equipment, piping networks, electrical and instrumentation systems, with expansion, modernization and commissioning.",
     highlights: [
@@ -277,8 +235,9 @@ export const services = [
     id: "05",
     icon: "gauge",
     title: "Maintenance, Inspection & Testing",
-    image: "/images/service-maintenance.jpeg",
-    imageAlt: "Technicians inspecting pumps, gauges and instruments",
+    short: "Preventive and shutdown maintenance, NDT and testing.",
+    image: "/photos/service-maintenance.jpg",
+    imageAlt: "Control panel with pressure gauges (illustrative image)",
     detail:
       "Preventive, predictive, breakdown and shutdown maintenance, calibration, NDT, load, pressure, electrical and performance testing.",
     highlights: [
@@ -293,8 +252,9 @@ export const services = [
     id: "06",
     icon: "wrench",
     title: "Repair, Overhauling & Asset Restoration",
-    image: "/images/service-repair.jpeg",
-    imageAlt: "Technicians overhauling rotating and electrical equipment",
+    short: "Overhaul, refurbishment and retrofitting of plant assets.",
+    image: "/photos/service-repair.jpg",
+    imageAlt: "Technician repairing an engine (illustrative image)",
     detail:
       "Repair, overhaul, refurbishment and restoration of mechanical, electrical and structural assets, with retrofitting and replacement to restore performance and extend service life.",
     highlights: [
@@ -308,12 +268,13 @@ export const services = [
     id: "07",
     icon: "hardhat",
     title: "Skilled Field Services & Long-term Support",
-    image: "/images/service-field-teams.jpeg",
-    imageAlt: "Site team reviewing drawings at an industrial plant",
+    short: "Site crews for shutdowns and long-term service contracts.",
+    image: "/photos/service-field.jpg",
+    imageAlt: "Site worker in a safety helmet (illustrative image)",
     detail:
       "Skilled site teams for mechanical, electrical and structural work, shutdown support and long-term service arrangements for plant reliability.",
     highlights: [
-      "Trained fitters, welders, riggers and electricians",
+      "Fitters, welders, riggers and electricians for site work",
       "Mechanical, electrical and structural site work",
       "Shutdown support",
       "Long-term service arrangements",
@@ -323,8 +284,9 @@ export const services = [
     id: "08",
     icon: "package",
     title: "Industrial Supply & Trading",
-    image: "/images/service-supply.jpeg",
-    imageAlt: "Industrial spares, motors, valves and pipe stock",
+    short: "Machinery, spares, E&I components and project materials.",
+    image: "/photos/service-supply.jpg",
+    imageAlt: "Steel pipe and industrial material stock (illustrative image)",
     detail:
       "Machinery, tools, spares, electrical and instrumentation components, piping and structural materials for industrial projects.",
     highlights: [
@@ -566,89 +528,100 @@ export const industries = [
     id: "01",
     title: "Steel & Metals",
     detail: "Plant structures, material handling, maintenance",
-    image: "/images/industry-steel.jpeg",
+    scope: [
+      "Structural steel and material-handling structures",
+      "Conveyor galleries, hoppers and chutes",
+      "Fan, blower and gearbox overhaul",
+      "Shutdown maintenance support",
+    ],
+    image: "/photos/industry-steel.jpg",
   },
   {
     id: "02",
     title: "Power & Renewable Energy",
     detail:
-      "Mechanical systems, solar system electrical systems, structures and piping",
-    image: "/images/industry-power.jpeg",
+      "Mechanical systems, solar electrical systems, structures and piping",
+    scope: [
+      "Solar plant structures and electrical works",
+      "Piping and pressure-part fabrication",
+      "Pump, fan and auxiliary equipment maintenance",
+      "Electrical testing and commissioning",
+    ],
+    image: "/photos/industry-power.jpg",
   },
   {
     id: "03",
     title: "Refineries / Oil & Gas",
     detail: "Plant erection, shutdown maintenance and testing",
-    image: "/images/industry-oil-gas.jpeg",
+    scope: [
+      "Erection of vessels, exchangers and columns",
+      "Process piping fabrication and hydro testing",
+      "Shutdown and turnaround maintenance",
+      "NDT and inspection support",
+    ],
+    image: "/photos/industry-oil-gas.jpg",
   },
   {
     id: "04",
     title: "Mining & Minerals",
     detail: "Process plant, conveyors, structures",
-    image: "/images/industry-mining.jpeg",
+    scope: [
+      "Conveyor and crusher-house structures",
+      "Hoppers, chutes and liner replacement",
+      "Pump and gearbox overhaul",
+      "Plant expansion and modification",
+    ],
+    image: "/photos/industry-mining.jpg",
   },
   {
     id: "05",
     title: "Oxygen Plants",
     detail: "Erection, piping, repair and maintenance",
-    image: "/img-equipment.jpeg",
+    scope: [
+      "Erection of vessels and adsorber towers",
+      "Process and utility piping installation",
+      "Compressor and blower maintenance",
+      "Pressure and leak testing",
+    ],
+    image: "/photos/industry-oxygen.jpg",
   },
   {
     id: "06",
     title: "Cement",
     detail: "Plant erection and shutdown maintenance",
-    image: "/images/industry-cement.jpeg",
+    scope: [
+      "Structural and ducting work around kiln and mills",
+      "Hoppers, chutes and bag-house ducting",
+      "Fan, mill-drive and gearbox maintenance",
+      "Annual shutdown support",
+    ],
+    image: "/photos/industry-cement.jpg",
   },
   {
     id: "07",
     title: "Manufacturing",
     detail: "Machinery, lines and modernisation",
-    image: "/images/industry-manufacturing.jpeg",
+    scope: [
+      "Machinery installation and alignment",
+      "Production-line modification and modernisation",
+      "Electrical panels and power distribution",
+      "Preventive maintenance contracts",
+    ],
+    image: "/photos/industry-manufacturing.jpg",
   },
   {
     id: "08",
     title: "Commercial Establishments",
     detail: "Buildings, utilities, HVAC and MEP support",
-    image: "/images/industry-commercial.jpeg",
+    scope: [
+      "HVAC ducting and air-handling units",
+      "Electrical panels, cabling and earthing",
+      "Utility pumps and piping",
+      "Annual maintenance support",
+    ],
+    image: "/photos/industry-commercial.jpg",
   },
 ] as const;
-
-export const equipmentCare = {
-  title: "Maintenance & repair of equipment across all sectors",
-  groups: [
-    {
-      icon: "fan",
-      title: "Rotating Equipment",
-      items: [
-        "Pumps and compressors",
-        "Fans and blowers",
-        "Turbines and gearboxes",
-        "Motors, couplings, bearings",
-      ],
-    },
-    {
-      icon: "cylinder",
-      title: "Static Equipment",
-      items: [
-        "Pressure vessels",
-        "Tanks and storage",
-        "Heat exchangers",
-        "Columns and piping",
-      ],
-    },
-    {
-      icon: "zap",
-      title: "Electrical Equipment",
-      items: [
-        "Motors and drives",
-        "Panels and switchgear",
-        "Transformers",
-        "Cabling and earthing",
-      ],
-    },
-  ],
-  note: "Erection, overhaul, repair, replacement, retrofitting and shutdown maintenance, with inspection and testing.",
-} as const;
 
 export const processSteps = [
   { step: "01", title: "Enquiry", detail: "Requirement study and scope definition" },
@@ -794,11 +767,9 @@ export const clients: { name: string; logo: string }[] = [];
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
-  { href: "/leadership", label: "Leadership" },
   { href: "/services", label: "Services" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/industries", label: "Industries" },
-  { href: "/projects", label: "Projects" },
   { href: "/quality-safety", label: "Quality & Safety" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
@@ -810,64 +781,70 @@ export const pages = {
     eyebrow: "About Us",
     title: "One engineering partner, concept to commissioning.",
     description:
-      "An engineering, fabrication, erection, testing and maintenance company from Hospet, Bellary — one accountable partner from concept to handover.",
-    image: "/images/service-field-teams.jpeg",
-  },
-  leadership: {
-    index: "02",
-    eyebrow: "Leadership",
-    title: "The people behind every RnH job.",
-    description:
-      "Our directors set the standard for safety, quality and honest communication on every job, large or small.",
-    image: "/images/vision-india.jpeg",
+      "An engineering, fabrication, erection, testing and maintenance company from Kampli, Hospet, Bellary. Meet the company, its directors and the values behind every job.",
+    image: "/photos/service-field.jpg",
   },
   services: {
-    index: "03",
+    index: "02",
     eyebrow: "Our Services",
     title: "Engineering services, end to end.",
     description:
-      "From feasibility study to long-term plant support — engaged individually or as a complete Turnkey, EPC or LSTK package.",
-    image: "/img-services.jpeg",
+      "From feasibility study to long-term plant support, engaged individually or as a complete Turnkey, EPC or LSTK package.",
+    image: "/photos/service-design.jpg",
   },
   capabilities: {
-    index: "04",
+    index: "03",
     eyebrow: "Capabilities",
     title: "From the drawing board to the plant floor.",
     description:
-      "Design, workshop manufacture, site erection, testing and commissioning — by our own engineers, fabricators and field teams.",
-    image: "/images/workshop.jpeg",
+      "Technical scope across engineering, fabrication, electrical and site work, the equipment we handle, how we test it and how a project moves from enquiry to handover.",
+    image: "/photos/service-fabrication.jpg",
   },
   industries: {
-    index: "05",
+    index: "04",
     eyebrow: "Industries",
     title: "Built for heavy industry.",
     description:
-      "Plant erection, shutdown maintenance, structures, piping and electrical work for the sectors that keep India running.",
-    image: "/images/industry-steel.jpeg",
-  },
-  projects: {
-    index: "06",
-    eyebrow: "Projects",
-    title: "How we deliver projects.",
-    description:
-      "Single-point accountability from first enquiry to final handover — every stage planned, inspected and documented.",
-    image: "/img-safety.jpeg",
+      "The sectors we work in and the typical scope we take on in each.",
+    image: "/photos/industry-steel.jpg",
   },
   qualitySafety: {
-    index: "07",
+    index: "05",
     eyebrow: "Quality & Safety",
     title: "Every job inspected. Everyone home safe.",
     description:
-      "Every job is planned, inspected and documented. Every person goes home safe, every day.",
-    image: "/images/service-maintenance.jpeg",
+      "How we plan, inspect, document and protect people on every workshop and site activity.",
+    image: "/photos/qhse.jpg",
   },
   contact: {
-    index: "08",
+    index: "06",
     eyebrow: "Contact Us",
     title: "Talk to our engineering team.",
     description:
-      "Share your scope, site and timeline. We respond with clear next steps for engineering, fabrication, erection, testing or maintenance.",
-    image: "/images/service-repair.jpeg",
+      "Share your scope, site and timeline. We respond with clear next steps.",
+    image: "/photos/service-project.jpg",
+  },
+  projects: {
+    index: "07",
+    eyebrow: "Project References",
+    title: "Project references.",
+    description:
+      "RnH Engineering & Projects was incorporated in November 2026. Our project references are being compiled.",
+    image: "/photos/service-erection.jpg",
+  },
+  privacy: {
+    index: "",
+    eyebrow: "Privacy Policy",
+    title: "Privacy policy.",
+    description: "How we collect, use and protect the information you share with us.",
+    image: "/photos/service-design.jpg",
+  },
+  terms: {
+    index: "",
+    eyebrow: "Terms of Service",
+    title: "Terms of service.",
+    description: "The terms that apply when you use this website.",
+    image: "/photos/service-design.jpg",
   },
 } as const;
 

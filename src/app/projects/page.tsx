@@ -1,21 +1,20 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
-import { Process } from "@/components/sections/process";
 import { Portfolio } from "@/components/sections/portfolio";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
+export const metadata = pageMetadata({
+  title: "Project References",
   description:
-    "How RnH delivers projects from enquiry to handover, and how to request project references.",
-  alternates: { canonical: "/projects" },
-};
+    "RnH Engineering & Projects was incorporated in November 2026. Project references are being compiled and will be published here.",
+  path: "/projects",
+  image: "/photos/service-erection.jpg",
+});
 
 export default function ProjectsPage() {
   return (
     <>
       <PageHero page="projects" />
-      <Process index="01" />
-      <Portfolio index="02" />
+      <Portfolio index="01" />
     </>
   );
 }

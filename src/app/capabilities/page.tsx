@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { Capabilities } from "@/components/sections/capabilities";
 import { Testing } from "@/components/sections/testing";
+import { Process } from "@/components/sections/process";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Capabilities",
   description:
-    "Engineering, fabrication, electrical and automation, erection and site capabilities, plus mechanical, electrical and NDT testing.",
-  alternates: { canonical: "/capabilities" },
-};
+    "Technical scope across engineering, fabrication, electrical and site work, rotating and static equipment, mechanical, electrical and NDT testing, and our project execution process.",
+  path: "/capabilities",
+  image: "/photos/service-fabrication.jpg",
+});
 
 export default function CapabilitiesPage() {
   return (
@@ -16,6 +18,7 @@ export default function CapabilitiesPage() {
       <PageHero page="capabilities" />
       <Capabilities index="01" />
       <Testing />
+      <Process index="03" />
     </>
   );
 }

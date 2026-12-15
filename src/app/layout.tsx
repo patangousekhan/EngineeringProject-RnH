@@ -63,13 +63,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "RnH Engineering & Projects",
     locale: "en_IN",
-    images: [{ url: "/hero-workshop.jpeg", width: 1800, height: 600 }],
+    images: [{ url: "/photos/hero.jpg", width: 3240, height: 2160 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "RnH Engineering & Projects",
     description: "Where Engineering Meets Execution.",
-    images: ["/hero-workshop.jpeg"],
+    images: ["/photos/hero.jpg"],
   },
 };
 
@@ -87,6 +87,13 @@ const organizationJsonLd = {
   logo: "https://www.rnheprojects.com/logo.jpeg",
   email: "info.rnheprojects@gmail.com",
   telephone: "+91 9187808100",
+  taxID: "29AAQCR5847P1Z5",
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "CIN", value: "U71100KA2026PTC232138" },
+    { "@type": "PropertyValue", propertyID: "GSTIN", value: "29AAQCR5847P1Z5" },
+  ],
+  foundingDate: "2026-11-27",
+  sameAs: ["https://www.linkedin.com/company/rnheprojects"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Ground Floor, PID No. 20-527-13, Ashraya Colony, Kampli",

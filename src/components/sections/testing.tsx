@@ -33,8 +33,8 @@ export function Testing() {
             <div className="corner-marks">
               <ImageReveal className="relative aspect-[4/3] overflow-hidden bg-navy-900" from="right">
                 <Image
-                  src="/images/testing-instrument.jpeg"
-                  alt="Technician reading a test instrument on site"
+                  src="/photos/testing.jpg"
+                  alt="Pressure gauge and test instrumentation (illustrative image)"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 480px"

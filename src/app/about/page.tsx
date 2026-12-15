@@ -1,21 +1,24 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { About } from "@/components/sections/about";
-import { WhyChoose } from "@/components/sections/why-choose";
+import { Leadership } from "@/components/sections/leadership";
+import { Vision } from "@/components/sections/vision";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "RnH Engineering & Projects is an engineering, fabrication, erection, testing and maintenance company from Kampli, Hospet, Bellary — one accountable partner from concept to commissioning.",
-  alternates: { canonical: "/about" },
-};
+    "RnH Engineering & Projects Private Limited: company details, directors, vision, mission and values. Engineering, fabrication, erection, testing and maintenance from Kampli, Hospet, Bellary.",
+  path: "/about",
+  image: "/photos/service-field.jpg",
+});
 
 export default function AboutPage() {
   return (
     <>
       <PageHero page="about" />
       <About index="01" />
-      <WhyChoose index="02" />
+      <Leadership index="02" />
+      <Vision index="03" />
     </>
   );
 }

@@ -13,12 +13,12 @@ export function Portfolio({ index = "10" }: { index?: string } = {}) {
       <div className="container-x">
         <SectionHeading
           index={index}
-          eyebrow="Project Portfolio & Clients"
-          title="Projects & clients."
+          eyebrow="Project References"
+          title="Project references are being compiled."
           description={
             hasProjects
               ? "A selection of work delivered by RnH teams across engineering, fabrication, erection, testing and maintenance."
-              : "Our portfolio of project references is being compiled and will be published here as references are approved for release."
+              : "RnH Engineering & Projects was incorporated on 27 November 2026. Completed projects will be listed here once clients approve them for publication."
           }
           aside={<span />}
         />
@@ -63,18 +63,18 @@ export function Portfolio({ index = "10" }: { index?: string } = {}) {
             <div className="blueprint-grid-light flex flex-col justify-center p-8 sm:p-12 lg:col-span-7">
               <FolderOpen className="size-10 text-amber" strokeWidth={1.25} aria-hidden />
               <h3 className="mt-6 font-display text-2xl font-semibold text-navy-900">
-                Project references available on request.
+                References coming soon.
               </h3>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-steel-600">
-                Share your requirement and our team will walk you through relevant
-                experience, methods and team capability for your plant, sector and
-                contract model.
+                We are a new company and our reference list is being compiled. If
+                you are evaluating us for a job, contact us and we will share our
+                proposed method, team and schedule for your scope.
               </p>
               <Link
                 href="/contact"
                 className="group mt-8 inline-flex h-12 items-center gap-3 self-start bg-navy-900 px-6 text-sm font-bold text-white transition-colors hover:bg-amber hover:text-navy-950"
               >
-                Request project references
+                Discuss your scope
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </Link>
             </div>

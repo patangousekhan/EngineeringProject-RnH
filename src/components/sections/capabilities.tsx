@@ -26,7 +26,7 @@ export function Capabilities({ index = "06" }: { index?: string } = {}) {
           index={index}
           eyebrow="Technical Scope"
           title="Engineering & fabrication capabilities."
-          description="Design, workshop manufacture, site erection and commissioning — delivered by our own engineers, fabricators and field teams, built to drawing and code."
+          description="Design, fabrication, site erection and commissioning by one coordinated team of engineers, fabricators and field crews, built to drawing and code."
           aside={<span />}
         />
 
@@ -63,8 +63,8 @@ export function Capabilities({ index = "06" }: { index?: string } = {}) {
         <div className="mt-6 grid gap-6 md:grid-cols-[1.6fr_1fr]">
           <ImageReveal className="relative aspect-[16/7] overflow-hidden bg-navy-900 md:aspect-auto md:min-h-64" from="left">
             <Image
-              src="/images/pipe-welding.jpeg"
-              alt="Welder fabricating a flanged pipe spool"
+              src="/photos/capabilities-welding.jpg"
+              alt="Welder at work on steel fabrication (illustrative image)"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 60vw"

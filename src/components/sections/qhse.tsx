@@ -63,8 +63,8 @@ export function Qhse({ index = "09" }: { index?: string } = {}) {
           <div className="corner-marks lg:col-span-5">
             <ImageReveal className="relative h-full min-h-80 overflow-hidden bg-navy-900" from="left">
               <Image
-                src="/images/crane-vessel-lift.jpeg"
-                alt="Crane lift of process equipment under controlled site supervision"
+                src="/photos/qhse.jpg"
+                alt="Safety helmet at an industrial site (illustrative image)"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"

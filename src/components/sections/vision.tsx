@@ -28,8 +28,8 @@ export function Vision({ index = "02" }: { index?: string } = {}) {
         <div className="mt-12 grid gap-px overflow-hidden bg-white/10 lg:grid-cols-12">
           <ImageReveal className="relative min-h-80 bg-navy-900 lg:col-span-5 lg:min-h-full" from="left">
             <Image
-              src="/images/vision-india.jpeg"
-              alt="Engineers overlooking an industrial plant with a map of India in the sky"
+              src="/photos/vision.jpg"
+              alt="Industrial plant at sunset (illustrative image)"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 40vw"

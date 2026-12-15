@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { Qhse } from "@/components/sections/qhse";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Quality & Safety",
   description:
     "Quality assurance, health and safety and environmental practices at RnH Engineering & Projects.",
-  alternates: { canonical: "/quality-safety" },
-};
+  path: "/quality-safety",
+  image: "/photos/qhse.jpg",
+});
 
 export default function QualitySafetyPage() {
   return (

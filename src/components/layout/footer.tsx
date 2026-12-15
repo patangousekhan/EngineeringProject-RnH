@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { company, services } from "@/lib/content";
+import { company, navLinks } from "@/lib/content";
 import { SocialIcon } from "@/components/brand-icons";
 import { BackToTop } from "@/components/layout/back-to-top";
 
@@ -52,10 +52,10 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`RnH on ${s.label}`}
-                    title={s.label}
-                    className="flex size-10 items-center justify-center rounded-md border border-white/15 text-white/75 transition-colors hover:border-amber hover:bg-amber hover:text-navy-950"
+                    className="flex h-10 items-center gap-2.5 rounded-md border border-white/15 px-3.5 text-[13px] font-semibold text-white/80 transition-colors hover:border-amber hover:bg-amber hover:text-navy-950"
                   >
                     <SocialIcon name={s.key} className="size-4" />
+                    Follow on {s.label}
                   </a>
                 </li>
               ))}
@@ -75,12 +75,12 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <ColumnTitle>Our services</ColumnTitle>
-            <ul className="mt-6 space-y-2 text-[13px]">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/services#s-${s.id}`} className="text-white/70 transition-colors hover:text-amber-300">
-                    {s.title}
+            <ColumnTitle>Company</ColumnTitle>
+            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px] lg:grid-cols-1">
+              {[...navLinks.slice(1), { href: "/projects", label: "Project References" }].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white/70 transition-colors hover:text-amber-300">
+                    {l.label}
                   </Link>
                 </li>
               ))}
@@ -120,9 +120,14 @@ export function Footer() {
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 font-mono text-[11px] tracking-[0.06em] text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {company.name}. All rights reserved.</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
-             
+            <span>CIN: {company.cin}</span>
+            <span>GSTIN: {company.gstin}</span>
           </p>
         </div>
+        <p className="border-t border-white/10 py-4 text-[11.5px] leading-relaxed text-white/40">
+          Photographs on this website are illustrative and do not depict RnH
+          projects or staff, except the photographs of our directors.
+        </p>
       </div>
 
       <BackToTop />
