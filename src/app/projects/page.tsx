@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   description:
     "RnH Engineering & Projects was incorporated in November 2026. Project references are being compiled and will be published here.",
   path: "/projects",
-  image: "/photos/service-erection.jpg",
+  noIndex: true,
 });
 
 export default function ProjectsPage() {

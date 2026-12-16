@@ -5,11 +5,10 @@ import { Vision } from "@/components/sections/vision";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us – Company Profile & Directors",
   description:
     "RnH Engineering & Projects Private Limited: company details, directors, vision, mission and values. Engineering, fabrication, erection, testing and maintenance from Kampli, Hospet, Bellary.",
   path: "/about",
-  image: "/photos/service-field.jpg",
 });
 
 export default function AboutPage() {

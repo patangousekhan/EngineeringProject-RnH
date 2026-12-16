@@ -4,11 +4,10 @@ import { Testing } from "@/components/sections/testing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Capabilities",
+  title: "Capabilities – Equipment, Piping & Testing",
   description:
-    "Technical scope across engineering, fabrication, electrical and site work, rotating and static equipment, and mechanical, electrical and NDT testing.",
+    "RnH Engineering & Projects' technical scope: engineering, fabrication, electrical and site work, rotating and static equipment, and mechanical, electrical and NDT testing.",
   path: "/capabilities",
-  image: "/photos/service-fabrication.jpg",
 });
 
 export default function CapabilitiesPage() {

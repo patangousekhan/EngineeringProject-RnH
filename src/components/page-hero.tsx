@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { company, pages, type PageKey } from "@/lib/content";
 import { Reveal, SplitWords } from "@/components/motion";
+import { PAGE_PATHS, breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 /** Compact banner used at the top of every inner page. */
 export function PageHero({
@@ -16,6 +17,12 @@ export function PageHero({
 
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(breadcrumbJsonLd(eyebrow, PAGE_PATHS[page])),
+        }}
+      />
       <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
         <Image
           src={image}

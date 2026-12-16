@@ -5,6 +5,16 @@ import { Providers } from "@/components/providers";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import {
+  DEFAULT_DESCRIPTION,
+  KEYWORDS,
+  LEGAL_NAME,
+  OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  jsonLdString,
+  siteJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -25,51 +35,47 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const description =
-  "RnH Engineering & Projects Private Limited — integrated engineering, fabrication, erection, testing and maintenance from concept to commissioning. Turnkey, EPC, LSTK, BOT/BOOT and Man-days contracts. Headquartered in Kampli, Hospet, Bellary, Karnataka.";
+const homeTitle = "RnH Engineering & Projects Pvt. Ltd. | Engineering, Fabrication & Maintenance";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.rnheprojects.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "RnH Engineering & Projects | Where Engineering Meets Execution",
-    template: "%s | RnH Engineering & Projects",
+    default: homeTitle,
+    template: `%s | ${SITE_NAME}`,
   },
-  description,
-  applicationName: "RnH Engineering & Projects",
-  keywords: [
-    "RnH Engineering & Projects",
-    "engineering company Karnataka",
-    "fabrication",
-    "erection and commissioning",
-    "industrial maintenance",
-    "EPC contractor",
-    "LSTK",
-    "turnkey projects",
-    "rotating equipment",
-    "static equipment",
-    "piping fabrication",
-    "structural steel",
-    "NDT testing",
-    "Hospet",
-    "Bellary",
-    "Karnataka",
-  ],
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: KEYWORDS,
+  authors: [{ name: LEGAL_NAME, url: SITE_URL }],
+  creator: LEGAL_NAME,
+  publisher: LEGAL_NAME,
+  category: "Industrial engineering",
   alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "RnH Engineering & Projects — Where Engineering Meets Execution",
-    description:
-      "Engineering | Fabrication | Erection | Testing | Maintenance — one accountable partner from concept to commissioning.",
+    title: homeTitle,
+    description: DEFAULT_DESCRIPTION,
     type: "website",
     url: "/",
-    siteName: "RnH Engineering & Projects",
+    siteName: SITE_NAME,
     locale: "en_IN",
-    images: [{ url: "/photos/hero.jpg", width: 3240, height: 2160 }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RnH Engineering & Projects",
-    description: "Where Engineering Meets Execution.",
-    images: ["/photos/hero.jpg"],
+    title: homeTitle,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -77,31 +83,6 @@ export const viewport: Viewport = {
   themeColor: "#0f4c5c",
   width: "device-width",
   initialScale: 1,
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "RnH Engineering & Projects Private Limited",
-  url: "https://www.rnheprojects.com",
-  logo: "https://www.rnheprojects.com/logo.jpeg",
-  email: "info.rnheprojects@gmail.com",
-  telephone: "+91 9187808100",
-  taxID: "29AAQCR5847P1Z5",
-  identifier: [
-    { "@type": "PropertyValue", propertyID: "CIN", value: "U71100KA2026PTC232138" },
-    { "@type": "PropertyValue", propertyID: "GSTIN", value: "29AAQCR5847P1Z5" },
-  ],
-  foundingDate: "2026-11-27",
-  sameAs: ["https://www.linkedin.com/company/rnheprojects"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Ground Floor, PID No. 20-527-13, Ashraya Colony, Kampli",
-    addressLocality: "Hospet, Bellary",
-    postalCode: "583132",
-    addressRegion: "Karnataka",
-    addressCountry: "IN",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -136,7 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd) }}
         />
         <Providers>
           <Header />

@@ -3,11 +3,10 @@ import { Qhse } from "@/components/sections/qhse";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Quality & Safety",
+  title: "Quality, Health, Safety & Environment",
   description:
-    "Quality assurance, health and safety and environmental practices at RnH Engineering & Projects.",
+    "Quality assurance, health and safety and environmental (QHSE) practices at RnH Engineering & Projects Pvt. Ltd. on every engineering, fabrication and maintenance job.",
   path: "/quality-safety",
-  image: "/photos/qhse.jpg",
 });
 
 export default function QualitySafetyPage() {

@@ -4,11 +4,10 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Industries",
+  title: "Industries – Steel, Power, Oil & Gas, Mining",
   description:
-    "Typical scope for steel, power and renewables, oil and gas, mining, oxygen plants, cement, manufacturing and commercial establishments.",
+    "RnH Engineering & Projects serves steel, power and renewables, oil and gas, mining, oxygen plants, cement, manufacturing and commercial establishments.",
   path: "/industries",
-  image: "/photos/industry-steel.jpg",
 });
 
 export default function IndustriesPage() {
